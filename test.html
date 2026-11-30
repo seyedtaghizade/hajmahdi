@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صفحه نئونی | آینده درخشان</title>
+  <style>
+    /* ---------- ریست و تنظیمات پایه ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+      background-color: #050510;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      color: #fff;
+    }
+
+    /* ---------- پس‌زمینه نئونی متحرک ---------- */
+    .neon-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.5;
+      animation: float 14s ease-in-out infinite;
+    }
+
+    .orb1 {
+      width: 450px;
+      height: 450px;
+      background: #ff00cc;
+      top: -120px;
+      right: -80px;
+      animation-delay: 0s;
+    }
+
+    .orb2 {
+      width: 500px;
+      height: 500px;
+      background: #00ffff;
+      bottom: -180px;
+      left: -120px;
+      animation-delay: -4s;
+    }
+
+    .orb3 {
+      width: 350px;
+      height: 350px;
+      background: #7b2ff7;
+      top: 40%;
+      left: 30%;
+      animation-delay: -8s;
+      opacity: 0.3;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      33% {
+        transform: translate(40px, -50px) scale(1.1);
+      }
+      66% {
+        transform: translate(-30px, 30px) scale(0.9);
+      }
+    }
+
+    /* ---------- کانتینر اصلی ---------- */
+    .main-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1200px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      backdrop-filter: blur(2px);
+    }
+
+    /* ---------- لوگو با درخشش نئونی ---------- */
+    .logo {
+      margin-bottom: 2rem;
+      animation: fadeInDown 1.2s ease-out;
+    }
+
+    .logo-text {
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: #fff;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        0 0 40px #00ffff,
+        0 0 80px #ff00cc,
+        0 0 120px #ff00cc;
+      animation: flicker 3s infinite alternate;
+    }
+
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        text-shadow:
+          0 0 10px #00ffff,
+          0 0 20px #00ffff,
+          0 0 40px #00ffff,
+          0 0 80px #ff00cc,
+          0 0 120px #ff00cc;
+      }
+      20%, 24%, 55% {
+        text-shadow: none;
+      }
+    }
+
+    /* ---------- تیتر فرعی ---------- */
+    .tagline {
+      font-size: clamp(1rem, 3vw, 1.8rem);
+      font-weight: 300;
+      letter-spacing: 4px;
+      margin-bottom: 1.5rem;
+      color: #e0e0ff;
+      text-shadow: 0 0 15px rgba(0, 255, 255, 0.7);
+      animation: fadeInUp 1.2s ease-out 0.3s both;
+    }
+
+    .tagline span {
+      color: #ff00cc;
+      font-weight: 600;
+      text-shadow: 0 0 20px #ff00cc;
+    }
+
+    /* ---------- دکمه نئونی ---------- */
+    .cta-button {
+      margin-top: 2.5rem;
+      padding: 1.1rem 3.5rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: #fff;
+      background: transparent;
+      border: 2px solid #00ffff;
+      border-radius: 60px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow:
+        0 0 15px rgba(0, 255, 255, 0.6),
+        inset 0 0 15px rgba(0, 255, 255, 0.2);
+      text-shadow: 0 0 8px #00ffff;
+      animation: fadeInUp 1.2s ease-out 0.6s both;
+    }
+
+    .cta-button:hover {
+      background: rgba(0, 255, 255, 0.15);
+      box-shadow:
+        0 0 30px #00ffff,
+        0 0 60px rgba(0, 255, 255, 0.5),
+        inset 0 0 30px rgba(0, 255, 255, 0.3);
+      transform: scale(1.05);
+      border-color: #ff00cc;
+      text-shadow: 0 0 12px #ff00cc;
+    }
+
+    .cta-button:active {
+      transform: scale(0.98);
+    }
+
+    /* افکت درخشش داخلی دکمه */
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 0, 204, 0.3) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      transform: rotate(45deg);
+    }
+
+    .cta-button:hover::before {
+      opacity: 1;
+    }
+
+    /* ---------- خط تزئینی ---------- */
+    .divider {
+      width: 200px;
+      height: 3px;
+      margin: 2.5rem auto 1.5rem;
+      background: linear-gradient(90deg, transparent, #00ffff, #ff00cc, transparent);
+      border-radius: 50%;
+      filter: blur(1px);
+      box-shadow: 0 0 25px #00ffff, 0 0 50px #ff00cc;
+      animation: fadeInUp 1.2s ease-out 0.9s both;
+    }
+
+    /* ---------- متن پایین ---------- */
+    .footer-note {
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      color: rgba(200, 200, 255, 0.6);
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+      animation: fadeInUp 1.2s ease-out 1.2s both;
+    }
+
+    /* ---------- انیمیشن‌ها ---------- */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ---------- ریسپانسیو ---------- */
+    @media (max-width: 600px) {
+      .logo-text {
+        letter-spacing: 3px;
+        text-shadow:
+          0 0 10px #00ffff,
+          0 0 25px #00ffff,
+          0 0 50px #ff00cc;
+      }
+      .tagline {
+        letter-spacing: 2px;
+      }
+      .cta-button {
+        padding: 0.9rem 2rem;
+        font-size: 1rem;
+        letter-spacing: 2px;
+      }
+      .glow-orb {
+        filter: blur(70px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- پس‌زمینه نئونی -->
+  <div class="neon-bg">
+    <div class="glow-orb orb1"></div>
+    <div class="glow-orb orb2"></div>
+    <div class="glow-orb orb3"></div>
+  </div>
+
+  <!-- محتوای اصلی -->
+  <div class="main-container">
+    <div class="logo">
+      <div class="logo-text">نئون</div>
+    </div>
+
+    <p class="tagline">
+      آینده <span>درخشان</span> است
+    </p>
+
+    <div class="divider"></div>
+
+    <button class="cta-button">شروع کنید</button>
+
+    <p class="footer-note">تجربه‌ای متفاوت از دنیای دیجیتال</p>
+  </div>
+</body>
+</html>
