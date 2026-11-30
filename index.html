@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خیمه گراف — دموی قالب</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+/* ==================== TOKENS ==================== */
+:root{
+  --green:#22C55E; --green-dark:#15803D; --green-deep:#003D2E; --green-deeper:#01231B;
+  --gold:#E9B65C; --gold-deep:#C9963F;
+  --cream:#F7F2EB; --white:#fff; --ink:#17231F; --muted:#5B6B63; --line:#E6DECF;
+  --radius:16px; --radius-sm:11px; --maxw:1240px;
+  --shadow-sm:0 2px 8px rgba(0,61,46,.07);
+  --shadow-md:0 8px 22px rgba(0,61,46,.10);
+  --shadow-lg:0 20px 50px rgba(0,61,46,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--cream);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--green-dark);text-decoration:none;transition:.2s}
+a:hover{color:var(--green-deep)}
+img{max-width:100%;height:auto;display:block}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none}
+h1,h2,h3,h4,h5,h6{color:var(--green-deep);line-height:1.4;font-weight:800}
+
+.kgr-container{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.kgr-section{padding:72px 0}
+.kgr-section--cream{background:var(--cream)}
+.kgr-section--white{background:var(--white)}
+.kgr-eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green-dark);font-weight:700;font-size:.85rem;margin-bottom:10px}
+.kgr-eyebrow::before{content:"";width:26px;height:2px;background:var(--gold);border-radius:2px}
+.kgr-sec-head{max-width:680px;margin:0 auto 40px;text-align:center}
+.kgr-sec-head h2{font-size:clamp(1.6rem,3.4vw,2.4rem)}
+.kgr-sec-head p{color:var(--muted);margin-top:12px}
+
+/* ==================== BUTTONS ==================== */
+.kgr-btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;padding:12px 22px;border-radius:999px;transition:.25s;white-space:nowrap;border:1.5px solid transparent;cursor:pointer}
+.kgr-btn--gold{background:var(--gold);color:var(--green-deep)}
+.kgr-btn--gold:hover{background:var(--gold-deep);color:#fff;transform:translateY(-2px)}
+.kgr-btn--green{background:var(--green);color:#04221A}
+.kgr-btn--green:hover{background:var(--green-dark);color:#fff;transform:translateY(-2px)}
+.kgr-btn--ghost{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+.kgr-btn--ghost:hover{background:rgba(255,255,255,.12)}
+.kgr-btn--ink{background:var(--green-deep);color:#fff}
+.kgr-btn--ink:hover{background:var(--green-deeper);transform:translateY(-2px)}
+.kgr-btn--lg{padding:15px 30px;font-size:1.05rem;border-radius:14px}
+
+/* ==================== HEADER ==================== */
+.kgr-header{position:sticky;top:0;z-index:1000;background:rgba(3,43,32,.96);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 8px 28px rgba(0,25,18,.14)}
+.kgr-header__bar{max-width:var(--maxw);margin:0 auto;padding:0 24px;min-height:82px;display:flex;align-items:center;gap:25px}
+.kgr-brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:0 0 auto}
+.kgr-brand__logo{width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,var(--gold),var(--gold-deep));display:flex;align-items:center;justify-content:center;color:var(--green-deep);font-weight:900;font-size:1.5rem;box-shadow:0 4px 14px rgba(233,182,92,.4)}
+.kgr-brand__text{display:flex;flex-direction:column;gap:3px;white-space:nowrap}
+.kgr-brand__text strong{color:#fff;font-size:1.15rem;font-weight:900;letter-spacing:-.5px}
+.kgr-brand__text small{color:#b9cfc3;font-size:.68rem;font-weight:500}
+.kgr-nav{flex:1 1 auto;display:flex;justify-content:center;min-width:0}
+.kgr-nav__list{display:flex;align-items:center;justify-content:center;gap:4px;list-style:none;white-space:nowrap}
+.kgr-nav__list>li{position:relative}
+.kgr-nav__list>li>a{display:flex;align-items:center;min-height:43px;padding:8px 13px;border-radius:11px;color:#dcebe3;font-size:.86rem;font-weight:650;text-decoration:none;transition:.22s}
+.kgr-nav__list>li>a:hover,.kgr-nav__list>li.current>a{color:#fff;background:rgba(233,182,92,.15)}
+.kgr-search{flex:0 1 235px;max-width:235px;min-width:175px;position:relative}
+.kgr-search input{width:100%;height:44px;padding:0 40px 0 70px;border:1px solid rgba(255,255,255,.13);border-radius:13px;color:#fff;background:rgba(255,255,255,.075);font:500 .77rem 'Vazirmatn',Tahoma,sans-serif;transition:.25s;outline:none}
+.kgr-search input::placeholder{color:#a9c1b5}
+.kgr-search input:focus{border-color:var(--gold);background:rgba(255,255,255,.12);box-shadow:0 0 0 3px rgba(233,182,92,.1)}
+.kgr-search__icon{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#b7cbbf;pointer-events:none}
+.kgr-search__btn{position:absolute;left:5px;top:5px;bottom:5px;padding:0 12px;border-radius:9px;color:var(--green-deep);background:var(--gold);font:700 .72rem 'Vazirmatn',Tahoma,sans-serif;border:0;cursor:pointer;transition:.2s}
+.kgr-search__btn:hover{background:#f4cb7c}
+.kgr-actions{flex:0 0 auto;display:flex;align-items:center;gap:7px}
+.kgr-iconbtn{position:relative;display:flex;align-items:center;justify-content:center;width:43px;height:43px;padding:0;border:1px solid rgba(255,255,255,.1);border-radius:13px;color:#e6f0e9;background:rgba(255,255,255,.065);text-decoration:none;cursor:pointer;transition:.22s}
+.kgr-iconbtn:hover{color:var(--gold);border-color:rgba(233,182,92,.4);background:rgba(233,182,92,.12);transform:translateY(-2px)}
+.kgr-iconbtn svg{width:20px;height:20px}
+.kgr-iconbtn .count{position:absolute;top:-6px;left:-6px;display:flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 4px;border:2px solid #073629;border-radius:20px;color:var(--green-deep);background:var(--gold);font-size:10px;font-weight:800}
+.kgr-menu-toggle{display:none}
+
+/* ==================== HERO ==================== */
+.kgr-hero{position:relative;min-height:clamp(520px,88vh,820px);display:flex;align-items:center;color:#fff;overflow:hidden;padding:120px 0 100px}
+.kgr-hero__bg{position:absolute;inset:0;background:linear-gradient(135deg,#01402F 0%,#00513A 50%,#003526 100%);transform:scale(1.08);animation:kgrZoom 22s ease-in-out infinite alternate}
+.kgr-hero__overlay{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(233,182,92,.2),transparent 60%),linear-gradient(105deg,rgba(1,35,27,.94) 0%,rgba(0,61,46,.82) 40%,rgba(0,61,46,.45) 100%)}
+.kgr-hero__particles{position:absolute;inset:0;pointer-events:none}
+.kgr-hero__particles span{position:absolute;width:6px;height:6px;background:var(--gold);border-radius:50%;opacity:.35;animation:kgrFloat 9s ease-in-out infinite}
+.kgr-hero__particles span:nth-child(1){top:18%;right:8%}
+.kgr-hero__particles span:nth-child(2){top:30%;left:12%;animation-delay:1.4s;width:4px;height:4px}
+.kgr-hero__particles span:nth-child(3){top:55%;right:15%;animation-delay:2.8s;width:8px;height:8px}
+.kgr-hero__particles span:nth-child(4){top:68%;left:20%;animation-delay:4.2s;width:5px;height:5px}
+.kgr-hero__particles span:nth-child(5){top:42%;right:40%;animation-delay:1s;width:3px;height:3px}
+.kgr-hero__particles span:nth-child(6){top:80%;right:30%;animation-delay:5.5s;width:7px;height:7px}
+.kgr-hero__inner{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:0 24px;width:100%}
+.kgr-hero__copy{max-width:640px;animation:kgrFadeUp .9s ease-out both}
+.kgr-hero__eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(233,182,92,.14);border:1px solid rgba(233,182,92,.45);color:var(--gold);padding:8px 18px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:24px;backdrop-filter:blur(6px)}
+.kgr-hero h1{font-size:clamp(2.1rem,6vw,3.8rem);font-weight:800;line-height:1.2;margin-bottom:22px;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.4)}
+.kgr-hero h1 span{color:var(--gold)}
+.kgr-hero p{font-size:clamp(1rem,2.4vw,1.18rem);color:#D5E7DC;max-width:560px;margin-bottom:34px;line-height:1.85;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.kgr-hero__cta{display:flex;gap:14px;flex-wrap:wrap}
+.kgr-hero__stats{display:flex;gap:18px;margin-top:50px;flex-wrap:wrap}
+.kgr-hero__stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);padding:16px 24px;border-radius:16px;min-width:110px;text-align:center;transition:.3s}
+.kgr-hero__stat:hover{background:rgba(233,182,92,.12);border-color:rgba(233,182,92,.4);transform:translateY(-4px)}
+.kgr-hero__stat b{display:block;font-size:clamp(1.4rem,3.5vw,1.9rem);font-weight:800;color:#fff;line-height:1}
+.kgr-hero__stat span{font-size:.8rem;color:#A8C4B8;margin-top:4px;display:block}
+@keyframes kgrZoom{from{transform:scale(1.08)}to{transform:scale(1.18)}}
+@keyframes kgrFadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes kgrFloat{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-22px);opacity:.6}}
+
+/* ==================== CATEGORIES ==================== */
+.kgr-cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.kgr-cat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 16px;text-align:center;transition:.28s;cursor:pointer}
+.kgr-cat:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:var(--gold)}
+.kgr-cat__ic{width:60px;height:60px;margin:0 auto 14px;border-radius:16px;background:linear-gradient(145deg,var(--green-deep),#01503D);display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.kgr-cat h3{font-size:.95rem}
+.kgr-cat span{display:block;font-size:.76rem;color:var(--muted);margin-top:4px}
+
+/* ==================== PRODUCTS ==================== */
+.kgr-products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.kgr-product{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.28s;display:flex;flex-direction:column}
+.kgr-product:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:var(--gold)}
+.kgr-product__media{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#e8f0ea,#d4e3d8);display:flex;align-items:center;justify-content:center;color:var(--green-deep);font-size:3rem}
+.kgr-product:hover .kgr-product__media{transform:scale(1.02)}
+.kgr-tag{position:absolute;top:10px;right:10px;background:var(--green-deep);color:#fff;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px;z-index:2}
+.kgr-tag.new{background:var(--green);color:#04221A}
+.kgr-tag.special{background:var(--gold);color:var(--green-deep)}
+.kgr-tag.sale{background:#E04848;color:#fff}
+.kgr-product__body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.kgr-product__cat{font-size:.74rem;color:var(--green-dark);font-weight:600;margin-bottom:4px}
+.kgr-product__title{font-size:.98rem;font-weight:700;color:var(--ink);line-height:1.5;margin-bottom:10px;min-height:2.6em}
+.kgr-product__foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
+.kgr-product__price b{font-size:1.1rem;font-weight:800;color:var(--green-deep)}
+.kgr-product__price small{font-size:.7rem;color:var(--muted);font-weight:500;margin-right:2px}
+.kgr-product__cart{width:38px;height:38px;border-radius:11px;background:var(--cream);color:var(--green-deep);display:flex;align-items:center;justify-content:center;transition:.2s;border:0;cursor:pointer}
+.kgr-product__cart:hover{background:var(--green);color:#04221A}
+
+/* ==================== BENEFITS ==================== */
+.kgr-ben-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.kgr-ben{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 22px;transition:.25s}
+.kgr-ben:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.kgr-ben__ic{width:54px;height:54px;border-radius:14px;background:rgba(34,197,94,.12);color:var(--green-dark);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.kgr-ben h3{font-size:1.05rem;margin-bottom:8px}
+.kgr-ben p{font-size:.9rem;color:var(--muted)}
+
+/* ==================== DESIGNERS ==================== */
+.kgr-des-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.kgr-des{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 20px;text-align:center;transition:.25s}
+.kgr-des:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--gold)}
+.kgr-des__avatar{width:84px;height:84px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(145deg,var(--gold),var(--green-deep));padding:3px}
+.kgr-des__avatar>div{width:100%;height:100%;border-radius:50%;background:linear-gradient(160deg,var(--green-dark),var(--green-deep));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;font-weight:800}
+.kgr-des h3{font-size:1rem}
+.kgr-des span{display:block;font-size:.8rem;color:var(--muted);margin-bottom:14px}
+.kgr-des__stats{display:flex;justify-content:center;gap:18px;padding-top:14px;border-top:1px solid var(--line)}
+.kgr-des__stat b{display:block;font-size:1.05rem;font-weight:800;color:var(--green-deep)}
+.kgr-des__stat small{font-size:.72rem;color:var(--muted)}
+
+/* ==================== CTA ==================== */
+.kgr-cta{position:relative;background:linear-gradient(135deg,#01402F,var(--green-deep));border-radius:24px;padding:48px;overflow:hidden;color:#fff;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:center}
+.kgr-cta h2{color:#fff;font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:12px}
+.kgr-cta h2 span{color:var(--gold)}
+.kgr-cta p{color:#C7DECF;margin-bottom:24px;max-width:520px}
+.kgr-cta__actions{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ==================== CALENDAR ==================== */
+.kgr-calendar-section{padding-top:22px;padding-bottom:54px}
+.kgr-calendar{position:relative;overflow:hidden;padding:25px 30px 18px;border:1px solid rgba(233,182,92,.25);border-radius:22px;color:#fff;background:radial-gradient(ellipse at 50% 0%,rgba(16,105,75,.55),transparent 58%),linear-gradient(115deg,#003b2c 0%,#00513a 48%,#003526 100%);box-shadow:0 18px 48px rgba(0,49,34,.16)}
+.kgr-calendar__heading{display:flex;align-items:center;justify-content:center;gap:11px;margin:0 0 25px}
+.kgr-calendar__heading svg{width:29px;height:29px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kgr-calendar__heading h2{margin:0;color:#fff;font-size:clamp(1.08rem,2vw,1.38rem);font-weight:850}
+.kgr-calendar__timeline{position:relative;min-height:170px;padding:0 0 6px}
+.kgr-calendar__timeline:before{content:"";position:absolute;top:94px;right:2.5%;left:2.5%;height:3px;border-radius:5px;background:linear-gradient(90deg,#d5a64d,#20b878 18%,#20b878 82%,#d5a64d);box-shadow:0 0 12px rgba(31,195,125,.3)}
+.kgr-calendar__timeline ul{display:flex;align-items:flex-start;justify-content:space-around;gap:10px;width:100%;padding:0;margin:0;list-style:none}
+.kgr-calendar__timeline li{position:relative;display:flex;flex:1 1 0;flex-direction:column;align-items:center;min-width:0;padding:0 8px 8px;text-align:center}
+.kgr-calendar__timeline li:before{content:"";position:absolute;z-index:2;top:88px;right:calc(50% - 6px);width:12px;height:12px;border:3px solid #168b5c;border-radius:50%;background:#f4d18c;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.kgr-calendar__timeline a{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;color:#fff!important;text-decoration:none!important;font-weight:750;transition:transform .25s ease,color .25s ease}
+.kgr-calendar__timeline a:hover{color:#ffdb9a!important;transform:translateY(-4px)}
+.kgr-calendar__timeline .occ-ic{display:block;width:82px;height:82px;border:2px solid rgba(255,255,255,.78);border-radius:50%;background:linear-gradient(135deg,#0e5a3d,#003b2c);display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 5px 18px rgba(0,0,0,.22);transition:transform .3s ease}
+.kgr-calendar__timeline a:hover .occ-ic{transform:scale(1.07)}
+.kgr-calendar__timeline h3{color:#fff!important;font-size:.9rem;font-weight:850;margin:0}
+.kgr-calendar__timeline p{color:#f4eee4!important;font-size:.8rem;line-height:1.8;margin:0}
+.kgr-calendar__all{display:table;margin:8px auto 0;padding:8px 17px;border:1px solid rgba(255,255,255,.28);border-radius:30px;color:#fff!important;font-size:.78rem;transition:background .2s,border-color .2s}
+.kgr-calendar__all:hover{background:rgba(255,255,255,.12);border-color:var(--gold)}
+.kgr-designer-promo{padding:32px 36px;border-radius:20px;color:#fff;background:linear-gradient(120deg,#003d2e,#07543d);box-shadow:0 12px 32px rgba(0,50,35,.12)}
+.kgr-designer-promo h3{color:#fff;font-size:1.45rem;margin:8px 0}
+.kgr-designer-promo p{max-width:760px;color:#c7dece;line-height:2;margin:0 0 18px}
+.kgr-designer-promo__actions{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ==================== FOOTER ==================== */
+.kgr-footer{background:var(--green-deeper);color:#9FB7AC;padding:64px 0 0}
+.kgr-footer__grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:36px;padding-bottom:48px}
+.kgr-footer__brand .kgr-brand__logo{margin-bottom:16px}
+.kgr-footer__brand p{font-size:.9rem;line-height:1.9;max-width:330px}
+.kgr-footer h4{color:#fff;font-size:1rem;margin-bottom:18px}
+.kgr-footer ul li{margin-bottom:11px}
+.kgr-footer ul a{font-size:.88rem;color:#9FB7AC}
+.kgr-footer ul a:hover{color:var(--gold)}
+.kgr-social{display:flex;gap:10px;margin-top:18px}
+.kgr-social a{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:#C7DECF}
+.kgr-social a:hover{background:var(--gold);color:var(--green-deep)}
+.kgr-footer__bottom{border-top:1px solid rgba(255,255,255,.08);padding:22px 0;text-align:center;font-size:.82rem}
+.kgr-footer__bottom b{color:var(--gold)}
+
+/* ==================== DRAWER ==================== */
+.kgr-drawer{position:fixed;inset:0;z-index:3000;visibility:hidden;opacity:0;pointer-events:none;transition:.28s ease}
+.kgr-drawer.open{visibility:visible;opacity:1;pointer-events:auto}
+.kgr-drawer__bg{position:absolute;inset:0;background:rgba(0,18,13,.7);backdrop-filter:blur(4px)}
+.kgr-drawer__panel{position:absolute;top:0;right:0;width:min(370px,88vw);height:100%;padding:25px;overflow-y:auto;background:#fbfaf6;box-shadow:-20px 0 60px rgba(0,0,0,.2);transform:translateX(105%);transition:transform .35s ease}
+.kgr-drawer.open .kgr-drawer__panel{transform:translateX(0)}
+.kgr-drawer__close{width:38px;height:38px;border-radius:12px;color:var(--green-deep);background:#eee9df;font-size:1.6rem;line-height:1;display:flex;align-items:center;justify-content:center;margin-bottom:16px;cursor:pointer}
+.kgr-drawer__head{display:flex;flex-direction:column;gap:6px;padding-bottom:20px;border-bottom:1px solid #e8e1d6;color:#123d2e}
+.kgr-drawer__head strong{font-size:1.15rem;font-weight:900}
+.kgr-drawer__head span{color:#84948b;font-size:.78rem}
+.kgr-drawer__search{margin:20px 0 12px}
+.kgr-drawer__search input{width:100%;height:45px;padding:0 14px;border:1px solid #e4ddcf;border-radius:12px;outline:none;background:#fff;font:inherit}
+.kgr-drawer__list{padding:0;margin:0;list-style:none}
+.kgr-drawer__list li{border-bottom:1px solid #eee8de}
+.kgr-drawer__list a{display:flex;padding:14px 4px;color:#173d30;font-weight:700;text-decoration:none;transition:.2s}
+.kgr-drawer__list a:hover{padding-right:12px;color:#a9782d}
+.kgr-drawer__account{display:block;margin-top:22px;padding:14px;border-radius:12px;color:#fff;background:#073629;text-align:center;text-decoration:none;font-weight:800}
+
+/* ==================== RESPONSIVE ==================== */
+@media(max-width:1100px){
+  .kgr-cat-grid{grid-template-columns:repeat(4,1fr)}
+  .kgr-products,.kgr-des-grid,.kgr-ben-grid{grid-template-columns:repeat(3,1fr)}
+  .kgr-cta{grid-template-columns:1fr}
+  .kgr-search{flex-basis:190px;max-width:190px}
+}
+@media(max-width:960px){
+  .kgr-nav{display:none}
+  .kgr-search{flex:1;max-width:340px;margin-inline-start:auto}
+  .kgr-menu-toggle{display:flex}
+  .kgr-hero--banner{min-height:clamp(480px,70vh,640px);padding:100px 0 80px}
+}
+@media(max-width:860px){
+  .kgr-cat-grid{grid-template-columns:repeat(3,1fr)}
+  .kgr-products,.kgr-des-grid{grid-template-columns:repeat(2,1fr)}
+  .kgr-ben-grid{grid-template-columns:repeat(2,1fr)}
+  .kgr-footer__grid{grid-template-columns:1fr 1fr}
+  .kgr-section{padding:54px 0}
+}
+@media(max-width:600px){
+  .kgr-container{padding:0 16px}
+  .kgr-cat-grid{grid-template-columns:repeat(2,1fr)}
+  .kgr-products,.kgr-des-grid,.kgr-ben-grid{grid-template-columns:1fr}
+  .kgr-footer__grid{grid-template-columns:1fr}
+  .kgr-search{display:none}
+  .kgr-header__bar{min-height:66px;gap:8px}
+  .kgr-brand__logo{width:43px;height:43px;font-size:1.2rem}
+  .kgr-brand__text strong{font-size:.95rem}
+  .kgr-brand__text small{display:none}
+  .kgr-actions{margin-inline-start:auto;gap:5px}
+  .kgr-iconbtn{width:38px;height:38px;border-radius:11px}
+  .kgr-hero--banner{min-height:clamp(420px,60vh,520px);padding:80px 0 60px}
+  .kgr-hero__cta{flex-direction:column}
+  .kgr-hero__cta .kgr-btn{width:100%;justify-content:center}
+  .kgr-hero__stat{flex:1 1 calc(33% - 8px);min-width:0;padding:10px 8px}
+  .kgr-hero__stat b{font-size:1.2rem}
+  .kgr-hero__stat span{font-size:.72rem}
+  .kgr-calendar{padding:22px 14px 16px;border-radius:17px}
+  .kgr-calendar__timeline{overflow-x:auto;padding:0 0 12px}
+  .kgr-calendar__timeline ul{width:max-content!important;min-width:100%;justify-content:flex-start;gap:0}
+  .kgr-calendar__timeline li{flex:0 0 170px;padding-inline:8px}
+  .kgr-calendar__timeline:before{right:28px;left:auto;width:calc(100% - 56px);top:88px}
+  .kgr-calendar__timeline li:before{top:82px}
+  .kgr-designer-promo{padding:25px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .kgr-hero__bg,.kgr-hero__particles span,.kgr-hero__copy{animation:none!important}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header class="kgr-header">
+  <div class="kgr-header__bar">
+    <a class="kgr-brand" href="#">
+      <span class="kgr-brand__logo">خ</span>
+      <span class="kgr-brand__text">
+        <strong>خیمه گراف</strong>
+        <small>بازارگاه طرح‌های گرافیکی مذهبی</small>
+      </span>
+    </a>
+
+    <nav class="kgr-nav">
+      <ul class="kgr-nav__list">
+        <li class="current"><a href="#">خانه</a></li>
+        <li><a href="#products">فروشگاه</a></li>
+        <li><a href="#occasions">مناسبت‌ها</a></li>
+        <li><a href="#designers">طراحان</a></li>
+        <li><a href="#">وبلاگ</a></li>
+        <li><a href="#">درباره ما</a></li>
+      </ul>
+    </nav>
+
+    <div class="kgr-search">
+      <form onsubmit="return false">
+        <svg class="kgr-search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="search" placeholder="جستجوی طرح، طراح یا دسته...">
+        <button class="kgr-search__btn" type="submit">جستجو</button>
+      </form>
+    </div>
+
+    <div class="kgr-actions">
+      <a class="kgr-iconbtn" href="#" aria-label="حساب کاربری">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+      </a>
+      <a class="kgr-iconbtn" href="#" aria-label="سبد خرید">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
+        <span class="count">۳</span>
+      </a>
+      <button class="kgr-iconbtn kgr-menu-toggle" onclick="openDrawer()" aria-label="منو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== HERO ==================== -->
+<section class="kgr-hero">
+  <div class="kgr-hero__bg"></div>
+  <div class="kgr-hero__overlay"></div>
+  <div class="kgr-hero__particles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="kgr-hero__inner">
+    <div class="kgr-hero__copy">
+      <span class="kgr-hero__eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#E9B65C"><path d="M12 2l2.5 7H22l-6 4.5L18 21l-6-4.5L6 21l2-7.5L2 9h7.5z"/></svg>
+        بازارگاه تخصصی طرح‌های گرافیکی مذهبی
+      </span>
+      <h1>خانه‌ی <span>طرح‌های گرافیکی مذهبی</span></h1>
+      <p>خیمه گراف فضایی برای خرید، فروش و انتشار آثار گرافیکی مذهبی است؛ از پوستر مناسبت‌ها و تیپوگرافی نستعلیق تا طرح‌های مساجد، کاشی‌کاری و لوگوهای مذهبی، همگی با فرمت‌های آماده‌ی چاپ و ویرایش.</p>
+      <div class="kgr-hero__cta">
+        <a href="#products" class="kgr-btn kgr-btn--gold kgr-btn--lg">
+          ورود به فروشگاه
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        </a>
+        <a href="#cta" class="kgr-btn kgr-btn--ghost kgr-btn--lg">شما طراح هستید؟</a>
+      </div>
+      <div class="kgr-hero__stats">
+        <div class="kgr-hero__stat"><b>۱٬۲۴۸+</b><span>طرح گرافیکی</span></div>
+        <div class="kgr-hero__stat"><b>۸۴+</b><span>طراح فعال</span></div>
+        <div class="kgr-hero__stat"><b>۹۶٪</b><span>رضایت خریدار</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CATEGORIES ==================== -->
+<section class="kgr-section kgr-section--cream" id="cats">
+  <div class="kgr-container">
+    <div class="kgr-sec-head">
+      <span class="kgr-eyebrow">دسته‌بندی‌ها</span>
+      <h2>دسته‌بندی‌های اصلی طرح‌ها</h2>
+      <p>از تیپوگرافی قرآنی تا کاشی‌کاری و لوگو؛ طرح موردنظرتان را در دسته‌ی تخصصی آن پیدا کنید.</p>
+    </div>
+    <div class="kgr-cat-grid">
+      <a class="kgr-cat" href="#"><div class="kgr-cat__ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>پوستر مناسبتی</h3><span>۳۲۴ طرح</span></a>
+      <a class="kgr-cat" href="#"><div class="kgr-cat__ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div><h3>طرح مساجد</h3><span>۱۸۹ طرح</span></a>
+      <a class="kgr-cat" href="#"><div class="kgr-cat__ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div><h3>تیپوگرافی</h3><span>۲۷۱ طرح</span></a>
+      <a class="kgr-cat" href="#"><div class="kgr-cat__ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V8l4-4 4 4v12M12 20V12l4-4 4 4v8"/></svg></div><h3>کاشی‌کاری</h3><span>۱۴۲ طرح</span></a>
+      <a class="kgr-cat" href="#"><div class="kgr-cat__ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l9 4v6c0 5-4 8-9 10-5-2-9-5-9-10V6z"/></svg></div><h3>لوگوی مذهبی</h3><span>۹۸ طرح</span></a>
+      <a class="kgr-cat" href="#"><div class="kgr-cat__ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div><h3>کاور شبکه‌ها</h3><span>۲۲۴ طرح</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEWEST PRODUCTS ==================== -->
+<section class="kgr-section kgr-section--white" id="products">
+  <div class="kgr-container">
+    <div class="kgr-sec-head">
+      <span class="kgr-eyebrow">تازه‌ها</span>
+      <h2>جدیدترین طرح‌های گرافیکی</h2>
+      <p>آثار تازه‌ی منتشرشده توسط طراحان خیمه گراف، آماده‌ی دانلود و چاپ.</p>
+    </div>
+    <div class="kgr-products">
+      <article class="kgr-product">
+        <div class="kgr-product__media">🌙<span class="kgr-tag new">جدید</span></div>
+        <div class="kgr-product__body">
+          <div class="kgr-product__cat">پوستر مناسبتی</div>
+          <h3 class="kgr-product__title">پوستر ماه رمضان — طرح نور</h3>
+          <div class="kgr-product__foot">
+            <span class="kgr-product__price"><b>۲۴۵٬۰۰۰</b> <small>تومان</small></span>
+            <button class="kgr-product__cart" aria-label="افزودن"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="kgr-product">
+        <div class="kgr-product__media">🕌<span class="kgr-tag special">ویژه</span></div>
+        <div class="kgr-product__body">
+          <div class="kgr-product__cat">طرح مساجد</div>
+          <h3 class="kgr-product__title">طرح محراب — کاشی لاجوردی</h3>
+          <div class="kgr-product__foot">
+            <span class="kgr-product__price"><b>۳۸۰٬۰۰۰</b> <small>تومان</small></span>
+            <button class="kgr-product__cart" aria-label="افزودن"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="kgr-product">
+        <div class="kgr-product__media">✦<span class="kgr-tag sale">تخفیف</span></div>
+        <div class="kgr-product__body">
+          <div class="kgr-product__cat">تیپوگرافی</div>
+          <h3 class="kgr-product__title">تیپوگرافی «یا علی» — نستعلیق</h3>
+          <div class="kgr-product__foot">
+            <span class="kgr-product__price"><b>۱۸۵٬۰۰۰</b> <small>تومان</small></span>
+            <button class="kgr-product__cart" aria-label="افزودن"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="kgr-product">
+        <div class="kgr-product__media">🌿</div>
+        <div class="kgr-product__body">
+          <div class="kgr-product__cat">کاشی‌کاری</div>
+          <h3 class="kgr-product__title">الگوی اسلیمی — قاب عمودی</h3>
+          <div class="kgr-product__foot">
+            <span class="kgr-product__price"><b>۲۹۵٬۰۰۰</b> <small>تومان</small></span>
+            <button class="kgr-product__cart" aria-label="افزودن"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div style="text-align:center;margin-top:34px">
+      <a href="#" class="kgr-btn kgr-btn--ink">مشاهده‌ی همه‌ی طرح‌ها</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DESIGNERS PROMO ==================== -->
+<section class="kgr-section kgr-section--cream">
+  <div class="kgr-container">
+    <div class="kgr-designer-promo">
+      <span class="kgr-eyebrow" style="color:var(--gold)">طراحان خیمه گراف</span>
+      <h3>آثارت را به جهان نشان بده</h3>
+      <p>در خیمه گراف طراح می‌شوی، محصولت را منتشر می‌کنی و از هر فروش، سهم شفاف و دقیق دریافت می‌کنی. کمیسیون، تسویه و گزارش‌ها همه‌ی آنها در پنل اختصاصی تو.</p>
+      <div class="kgr-designer-promo__actions">
+        <a href="#" class="kgr-btn kgr-btn--gold">درخواست عضویت طراح</a>
+        <a href="#designers" class="kgr-btn kgr-btn--ghost">آشنایی با طراحان</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CALENDAR ==================== -->
+<section class="kgr-section kgr-section--cream kgr-calendar-section" id="occasions">
+  <div class="kgr-container">
+    <div class="kgr-calendar">
+      <div class="kgr-calendar__heading">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>
+        <h2>تقویم پیش رو</h2>
+      </div>
+      <div class="kgr-calendar__timeline">
+        <ul>
+          <li><a href="#"><span class="occ-ic">🌙</span><h3>ماه رمضان</h3><p>۱ رمضان ۱۴۰۵</p></a></li>
+          <li><a href="#"><span class="occ-ic">🕌</span><h3>عید فطر</h3><p>۱ شوال ۱۴۰۵</p></a></li>
+          <li><a href="#"><span class="occ-ic">🕋</span><h3>عید قربان</h3><p>۱۰ ذی‌الحجه ۱۴۰۵</p></a></li>
+          <li><a href="#"><span class="occ-ic">✨</span><h3>مبعث پیامبر</h3><p>۲۷ رجب ۱۴۰۵</p></a></li>
+        </ul>
+      </div>
+      <a href="#" class="kgr-calendar__all">مشاهده همه مناسبت‌ها ←</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BENEFITS ==================== -->
+<section class="kgr-section kgr-section--white">
+  <div class="kgr-container">
+    <div class="kgr-sec-head">
+      <span class="kgr-eyebrow">چرا خیمه گراف؟</span>
+      <h2>مزایای خرید از خیمه گراف</h2>
+      <p>تجربه‌ای شفاف، امن و حرفه‌ای برای خریداران و طراحان گرافیک مذهبی.</p>
+    </div>
+    <div class="kgr-ben-grid">
+      <div class="kgr-ben"><div class="kgr-ben__ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>فایل اصلی و ویرایش‌پذیر</h3><p>هر طرح به‌همراه فایل لایه‌باز (PSD، AI، SVG) تحویل داده می‌شود تا کاملاً قابل سفارشی‌سازی باشد.</p></div>
+      <div class="kgr-ben"><div class="kgr-ben__ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg></div><h3>دانلود فوری پس از پرداخت</h3><p>به‌محض تأیید پرداخت، لینک دانلود امن در حساب کاربری‌تان فعال می‌شود؛ بدون انتظار.</p></div>
+      <div class="kgr-ben"><div class="kgr-ben__ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><h3>تأیید کیفیت توسط داوران</h3><p>هر اثر پیش از انتشار توسط تیم داوری بررسی می‌شود تا استاندارد فنی و هنری خیمه گراف حفظ بماند.</p></div>
+      <div class="kgr-ben"><div class="kgr-ben__ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2.5"/></svg></div><h3>پشتیبانی و گارانتی اصالت</h3><p>در صورت بروز مشکل فنی، تیم پشتیبانی خیمه گراف تا رفع کامل مسئله در کنار شماست.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TOP DESIGNERS ==================== -->
+<section class="kgr-section kgr-section--cream" id="designers">
+  <div class="kgr-container">
+    <div class="kgr-sec-head">
+      <span class="kgr-eyebrow">طراحان برتر</span>
+      <h2>چهره‌های برتر خیمه گراف</h2>
+      <p>طراحانی که آثاری اصیل و پرطرفدار در پلتفرم منتشر کرده‌اند.</p>
+    </div>
+    <div class="kgr-des-grid">
+      <div class="kgr-des"><div class="kgr-des__avatar"><div>م</div></div><h3>مهدی رضایی</h3><span>تیپوگرافی و نستعلیق</span><div class="kgr-des__stats"><div class="kgr-des__stat"><b>۴۲</b><small>طرح</small></div><div class="kgr-des__stat"><b>۴.۹</b><small>امتیاز</small></div></div></div>
+      <div class="kgr-des"><div class="kgr-des__avatar"><div>ف</div></div><h3>فاطمه کریمی</h3><span>کاشی‌کاری و اسلیمی</span><div class="kgr-des__stats"><div class="kgr-des__stat"><b>۳۸</b><small>طرح</small></div><div class="kgr-des__stat"><b>۴.۸</b><small>امتیاز</small></div></div></div>
+      <div class="kgr-des"><div class="kgr-des__avatar"><div>ح</div></div><h3>حسین موسوی</h3><span>پوستر مناسبتی</span><div class="kgr-des__stats"><div class="kgr-des__stat"><b>۵۶</b><small>طرح</small></div><div class="kgr-des__stat"><b>۴.۹</b><small>امتیاز</small></div></div></div>
+      <div class="kgr-des"><div class="kgr-des__avatar"><div>ز</div></div><h3>زهرا احمدی</h3><span>لوگو و هویت بصری</span><div class="kgr-des__stats"><div class="kgr-des__stat"><b>۲۷</b><small>طرح</small></div><div class="kgr-des__stat"><b>۴.۷</b><small>امتیاز</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA ==================== -->
+<section class="kgr-section kgr-section--white" id="cta">
+  <div class="kgr-container">
+    <div class="kgr-cta">
+      <div>
+        <span class="kgr-eyebrow" style="color:var(--gold)">دعوت به همکاری</span>
+        <h2>شما هم <span>طراح خیمه گراف</span> شوید</h2>
+        <p>اگر در گرافیک مذهبی مهارت دارید، خیمه گراف فضای امنی برای انتشار، فروش و درآمدزایی از آثارتان فراهم کرده است. ثبت‌نام کنید، نمونه‌کار بفرستید و پس از تأیید، اولین محصول خود را منتشر کنید.</p>
+        <div class="kgr-cta__actions">
+          <a href="#" class="kgr-btn kgr-btn--gold">ثبت‌نام به‌عنوان طراح</a>
+          <a href="#" class="kgr-btn kgr-btn--ghost">راهنمای طراحان</a>
+        </div>
+      </div>
+      <div style="text-align:center">
+        <svg width="140" height="140" viewBox="0 0 120 120" fill="none" style="margin:0 auto">
+          <circle cx="60" cy="60" r="56" stroke="#E9B65C" stroke-opacity=".5" stroke-width="1"/>
+          <circle cx="60" cy="60" r="42" stroke="#E9B65C" stroke-opacity=".7" stroke-width="1"/>
+          <path d="M60 24l24 14v28L60 80 36 66V38z" fill="#22C55E" fill-opacity=".9"/>
+          <circle cx="60" cy="52" r="6" fill="#E9B65C"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="kgr-footer">
+  <div class="kgr-container">
+    <div class="kgr-footer__grid">
+      <div class="kgr-footer__brand">
+        <span class="kgr-brand__logo">خ</span>
+        <p>خیمه گراف — بازارگاه تخصصی خرید، فروش و انتشار آثار گرافیکی مذهبی؛ پلی میان هنر اصیل ایرانی-اسلامی و فناوری روز.</p>
+        <div class="kgr-social">
+          <a href="#" aria-label="اینستاگرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="تلگرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 5L3 11l5 2 2 6 3-4 5 3z"/></svg></a>
+          <a href="#" aria-label="آپارات"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M11 9l4 3-4 3z" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>دسترسی سریع</h4>
+        <ul><li><a href="#">فروشگاه</a></li><li><a href="#occasions">مناسبت‌ها</a></li><li><a href="#designers">طراحان</a></li><li><a href="#">پنل طراحان</a></li><li><a href="#">حساب کاربری</a></li></ul>
+      </div>
+      <div>
+        <h4>راهنما و قوانین</h4>
+        <ul><li><a href="#">درباره ما</a></li><li><a href="#">تماس با ما</a></li><li><a href="#">قوانین و مقررات</a></li><li><a href="#">سؤالات متداول</a></li><li><a href="#">حریم خصوصی</a></li></ul>
+      </div>
+      <div>
+        <h4>تماس با ما</h4>
+        <ul>
+          <li style="font-size:.86rem;margin-bottom:10px">تهران، خیابان ولیعصر، پلاک ۱۲۴</li>
+          <li style="font-size:.86rem;margin-bottom:10px">۰۲۱ - ۹۱۰۰ ۱۲۳۴</li>
+          <li style="font-size:.86rem">info@kheymehgraph.ir</li>
+        </ul>
+      </div>
+    </div>
+    <div class="kgr-footer__bottom">© ۲۰۲۶ تمام حقوق برای پلتفرم <b>خیمه گراف</b> محفوظ است.</div>
+  </div>
+</footer>
+
+<!-- ==================== DRAWER ==================== -->
+<div class="kgr-drawer" id="drawer">
+  <div class="kgr-drawer__bg" onclick="closeDrawer()"></div>
+  <div class="kgr-drawer__panel" role="dialog" aria-modal="true">
+    <button class="kgr-drawer__close" onclick="closeDrawer()" aria-label="بستن">×</button>
+    <div class="kgr-drawer__head"><strong>منوی خیمه گراف</strong><span>به دنیای طرح‌های مذهبی خوش آمدید</span></div>
+    <div class="kgr-drawer__search"><input type="search" placeholder="جستجوی طرح..."></div>
+    <ul class="kgr-drawer__list">
+      <li><a href="#" onclick="closeDrawer()">خانه</a></li>
+      <li><a href="#products" onclick="closeDrawer()">فروشگاه</a></li>
+      <li><a href="#occasions" onclick="closeDrawer()">مناسبت‌ها</a></li>
+      <li><a href="#designers" onclick="closeDrawer()">طراحان</a></li>
+      <li><a href="#" onclick="closeDrawer()">وبلاگ</a></li>
+      <li><a href="#" onclick="closeDrawer()">درباره ما</a></li>
+    </ul>
+    <a class="kgr-drawer__account" href="#">ورود به حساب کاربری</a>
+  </div>
+</div>
+
+<script>
+function openDrawer(){ document.getElementById('drawer').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeDrawer(){ document.getElementById('drawer').classList.remove('open'); document.body.style.overflow=''; }
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeDrawer(); });
+// Scroll effect
+window.addEventListener('scroll', () => {
+  document.querySelector('.kgr-header').style.boxShadow = window.scrollY > 10 ? '0 10px 34px rgba(0,20,15,.24)' : '0 8px 28px rgba(0,25,18,.14)';
+});
+</script>
+</body>
+</html>
